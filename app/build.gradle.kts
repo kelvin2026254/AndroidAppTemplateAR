@@ -20,26 +20,28 @@ android {
 
     buildTypes {
         release {
-            // Enables code-related app optimization.
             isMinifyEnabled = false
 
             proguardFiles(
-                // Default file with automatically generated optimization rules.
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
         }
     }
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_1_8
         targetCompatibility = JavaVersion.VERSION_1_8
     }
+
     kotlinOptions {
         jvmTarget = "1.8"
     }
+
     buildFeatures {
         viewBinding = true
     }
+
     packagingOptions {
         resources {
             excludes += setOf(
@@ -68,12 +70,24 @@ dependencies {
     implementation(libs.androidx.navigation.fragment.ktx)
     implementation(libs.androidx.navigation.ui.ktx)
     implementation(libs.material)
-    implementation(libs.arsceneview)
     implementation(libs.okhttp)
     implementation(libs.glide)
     implementation(libs.firebase.database.ktx)
+
+    // SceneView atualizado
+    implementation("io.github.sceneview:arsceneview:2.2.1")
+
+    // CameraX
+    implementation("androidx.camera:camera-core:1.5.3")
+    implementation("androidx.camera:camera-camera2:1.5.3")
+    implementation("androidx.camera:camera-lifecycle:1.5.3")
+    implementation("androidx.camera:camera-view:1.5.3")
+
+    // Localização e Google Maps
     implementation("com.google.android.gms:play-services-location:21.3.0")
     implementation("com.google.android.gms:play-services-maps:19.2.0")
+
+    // Testes
     testImplementation(libs.junit)
     androidTestImplementation(platform(libs.androidx.compose.bom))
     androidTestImplementation(libs.androidx.junit)
